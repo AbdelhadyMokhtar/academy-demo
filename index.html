@@ -190,6 +190,48 @@ footer .disc .demo-badge{background:rgba(240,180,41,.16);color:var(--gold)}
  .bar .w{background:#25D366;color:#08301B}
  .bar .c{background:var(--pri);color:#fff}
 }
+
+/* motion + focus */
+[data-rv]{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.7,.28,1),transform .6s cubic-bezier(.22,.7,.28,1)}
+[data-rv].in{opacity:1;transform:none}
+.gal figure{transition:transform .28s ease,box-shadow .28s ease}
+.gal figure:hover{transform:translateY(-4px)}
+.gal figure svg{transition:transform .5s ease}
+.gal figure:hover svg{transform:scale(1.05)}
+.btn:active{transform:translateY(1px) scale(.985)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #4A3AD4;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+ .gal figure,.gal figure svg,.btn{transition:none!important}
+}
+
+
+/* calc widget */
+.calc{margin-top:26px;background:#fff;border:1px solid #E4E0F3;border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.calc-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.calc-hd b{display:block;font-size:19px}
+.calc-hd span{display:block;font-size:14px;color:#5D5880;margin-top:2px}
+.calc-badge{background:#EDEAFF;color:#4A3AD4;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.calc-body{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:18px;align-items:start}
+.calc-field label{display:block;font-size:13.5px;font-weight:700;color:#171233}
+.calc-field select{width:100%;margin-top:7px;padding:11px 13px;border:1.5px solid #E4E0F3;border-radius:9px;font-family:inherit;font-size:15px;background:#FBFAFF;color:#171233}
+.calc-field input[type=range]{width:100%;margin-top:14px;accent-color:#4A3AD4;height:6px}
+.calc-scale{display:flex;justify-content:space-between;font-size:11.5px;color:#5D5880;margin-top:4px}
+.seg{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.seg-b{flex:1;min-width:96px;padding:10px 8px;border:1.5px solid #E4E0F3;background:#FBFAFF;border-radius:9px;font-family:inherit;font-size:14.5px;font-weight:600;color:#171233;cursor:pointer;transition:.15s}
+.seg-b:hover{border-color:#4A3AD4}
+.seg-b.on{background:#4A3AD4;border-color:#4A3AD4;color:#fff}
+.chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #E4E0F3;border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer;background:#FBFAFF}
+.chip input{accent-color:#4A3AD4;width:16px;height:16px}
+.calc-out{background:#FBFAFF;border-radius:11px;padding:16px 18px;text-align:center}
+.calc-out>div>span{font-size:13px;color:#5D5880;display:block}
+.calc-out>div b{font-size:30px;line-height:1.2;display:block;margin:2px 0 4px}
+.calc-out>div b span{font-size:inherit;display:inline;color:inherit}
+.calc-out p{font-size:12.5px;color:#5D5880;margin-bottom:12px}
+.calc-out .btn{width:100%}
+@media(max-width:860px){.calc-body{grid-template-columns:1fr}.calc{padding:18px}}
+
 </style>
 </head>
 <body id="top">
@@ -363,6 +405,32 @@ footer .disc .demo-badge{background:rgba(240,180,41,.16);color:var(--gold)}
         </ul>
         <button class="btn ghost sm" data-prog="إنجليزي محادثة">احجز في البرنامج</button>
       </article>
+    </div>
+        <div class="calc" id="calc">
+      <div class="calc-hd">
+        <div><b>احسب مصاريف الشهر</b><span>اختار المرحلة وعدد المواد، والإجمالي يتحدّث فورًا</span></div>
+        <span class="calc-badge">حاسبة تقديرية</span>
+      </div>
+      <div class="calc-body">
+        <div class="calc-field">
+          <label for="cStage">المرحلة الدراسية</label>
+          <select id="cStage">
+            <option value="600">ابتدائي — 600 ج.م للمادة</option>
+            <option value="750">إعدادي — 750 ج.م للمادة</option>
+            <option value="950" selected>ثانوي — 950 ج.م للمادة</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="cSubj">عدد المواد: <b id="cSubjOut">2</b></label>
+          <input type="range" id="cSubj" min="1" max="4" step="1" value="2">
+          <div class="calc-scale"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        </div>
+        <div class="calc-out">
+          <div><span>الإجمالي الشهري</span><b><span id="cTotal">1,710</span> ج.م</b></div>
+          <p id="cHint">خصم 10% بيتحسب تلقائي من 3 مواد وأكثر</p>
+          <button class="btn gold" id="cBook" type="button">احجز بالسعر ده</button>
+        </div>
+      </div>
     </div>
     <p class="note"><span><b>ملاحظة:</b> الحصص في المركز بالمعادي، وفي خصم 10% للأخ الثاني. الأسعار توضيحية لهذا الديمو ومش أسعار حقيقية معلنة.</span></p>
   </div>
@@ -558,6 +626,73 @@ footer .disc .demo-badge{background:rgba(240,180,41,.16);color:var(--gold)}
       setTimeout(function(){ document.querySelector('input[name="name"]').focus({preventScroll:true}); }, 500);
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sel = '.sec-hd,.hero .wrap>div,.hero .art,.trust .wrap>div,.sec .wrap>*,.progs>*,.ages>*,.offers>*,.svcs>*,.gal figure,.stp>*,.faq>details,.calc';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el,i){ el.setAttribute('data-rv',''); if(!RM){ el.style.transitionDelay = ((i%5)*55)+'ms'; } });
+  function show(el){ el.classList.add('in'); }
+  if (RM || !('IntersectionObserver' in window)) { els.forEach(show); }
+  else {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ els.forEach(show); },2500);
+  }
+  // count-up
+  function count(el){
+    var raw = el.textContent.trim();
+    var m = raw.match(/^(\+?)([\d,]+(?:\.\d+)?)(.*)$/);
+    if(!m) return;
+    var pre=m[1], num=parseFloat(m[2].replace(/,/g,'')), suf=m[3], dec=(m[2].indexOf('.')>-1)?1:0;
+    if (RM || !num) { return; }
+    var t0=null, dur=1100;
+    function step(t){
+      if(!t0) t0=t;
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      var v=num*e;
+      el.textContent = pre + (dec? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + suf;
+      if(p<1) requestAnimationFrame(step); else el.textContent = pre + (dec? num.toFixed(1) : num.toLocaleString('en-US')) + suf;
+    }
+    el.textContent = pre+'0'+suf;
+    requestAnimationFrame(step);
+  }
+  var nums = [].slice.call(document.querySelectorAll('.trust b, .hero .mini b'));
+  if(!RM && 'IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ count(e.target); io2.unobserve(e.target); } });
+    },{threshold:.6});
+    nums.forEach(function(n){ io2.observe(n); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var st=document.getElementById('cStage'), sub=document.getElementById('cSubj'),
+      out=document.getElementById('cSubjOut'), tot=document.getElementById('cTotal'),
+      hint=document.getElementById('cHint'), btn=document.getElementById('cBook');
+  if(!st||!sub) return;
+  function money(n){ return n.toLocaleString('en-US'); }
+  function calc(){
+    var base=+st.value, n=+sub.value, gross=base*n, disc = n>=3?0.1:0, total=Math.round(gross*(1-disc));
+    out.textContent=n; tot.textContent=money(total);
+    hint.textContent = disc ? 'الخصم 10% مطبّق — وفّرت ' + money(gross-total) + ' ج.م' : 'خصم 10% بيتحسب تلقائي من 3 مواد وأكثر';
+  }
+  st.addEventListener('change',calc); sub.addEventListener('input',calc);
+  btn.addEventListener('click',function(){
+    var sel=document.getElementById('progSel');
+    var map={'600':'تأسيس ابتدائي','750':'إعدادي','950':'ثانوي'};
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===map[st.value]) sel.selectedIndex=i; }
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ document.querySelector('input[name=name]').focus({preventScroll:true}); },500);
+  });
+  calc();
 })();
 </script>
 </body>
